@@ -16,7 +16,7 @@ content:
     view:
       primary: title
       fields: [title, date, category, published]
-      sort: date
+      sort: [date]
       default:
         sort: date
         order: desc
