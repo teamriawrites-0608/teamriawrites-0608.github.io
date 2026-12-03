@@ -1,6 +1,6 @@
 ---
 title: YOUR BRAIN HAS 47 TABS OPEN. CLOSE A FEW.
-date: 2026-12-01
+date: 2026-12-03
 category: Dear Me
 excerpt: >-
   One tab is replaying an awkward conversation from 2021. Another is worrying
