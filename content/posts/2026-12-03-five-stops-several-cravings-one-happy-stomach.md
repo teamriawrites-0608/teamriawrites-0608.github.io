@@ -1,6 +1,6 @@
 ---
 title: Five Stops, Several Cravings & One Happy Stomach
-date: 2026-12-01
+date: 2026-12-03
 category: Little Things
 excerpt: >-
   Good food, questionable self-control, and a sushi obsession that seems to be
