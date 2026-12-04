@@ -624,38 +624,50 @@ function renderArticle(post) {
     startTimer();
   }
 
+
 async function loadPosts() {
   if (!grid) return;
 
   grid.innerHTML = '<p class="loading-note">Opening the diary… ♡</p>';
 
   try {
-    // Get the repository file list through jsDelivr
-    const indexUrl = `https://data.jsdelivr.com/v1/package/gh/${OWNER}/${REPO}@${BRANCH}/flat`;
+    // Fetch the posts directory directly from GitHub
+    const indexUrl =
+      `https://api.github.com/repos/${OWNER}/${REPO}/contents/${POSTS_PATH}?ref=${BRANCH}`;
 
-    const response = await fetch(indexUrl);
+    const response = await fetch(indexUrl, {
+      cache: "no-store",
+      headers: {
+        Accept: "application/vnd.github+json"
+      }
+    });
 
     if (!response.ok) {
-      throw new Error(`jsDelivr index returned ${response.status}`);
+      throw new Error(`GitHub API returned ${response.status}`);
     }
 
-    const index = await response.json();
+    const files = await response.json();
 
-    if (!Array.isArray(index.files)) {
-      throw new Error("The repository file list could not be read.");
+    if (!Array.isArray(files)) {
+      throw new Error("GitHub post listing could not be read.");
     }
 
-    // Select published-post Markdown files
-    const markdownFiles = index.files.filter(file =>
-      file.name.startsWith(`/${POSTS_PATH}/`) &&
-      /\.md$/i.test(file.name)
+    // Discover all Markdown posts
+    const markdownFiles = files.filter(file =>
+      file.type === "file" &&
+      /\.md$/i.test(file.name) &&
+      file.download_url
     );
 
+    // Load and parse each article
     const records = await Promise.all(
       markdownFiles.map(async file => {
-        const fileUrl = `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}${file.name}`;
+        const fileUrl = new URL(file.download_url);
+        fileUrl.searchParams.set("v", file.sha);
 
-        const result = await fetch(fileUrl);
+        const result = await fetch(fileUrl.toString(), {
+          cache: "no-store"
+        });
 
         if (!result.ok) return null;
 
@@ -663,27 +675,29 @@ async function loadPosts() {
 
         if (!parsed) return null;
 
-        const published = String(parsed.published).toLowerCase() === "true";
+        const published =
+          String(parsed.published).toLowerCase() === "true";
 
         if (!published) return null;
 
-        const filename = file.name.split("/").pop();
-
         return {
           ...parsed,
-          slug: slugFromFile(filename),
+          slug: slugFromFile(file.name),
           title: parsed.title || "Untitled note"
         };
       })
     );
 
+    // Sort newest articles first
     posts = records
       .filter(Boolean)
       .sort((a, b) =>
         (dateObj(b.date)?.getTime() || 0) -
         (dateObj(a.date)?.getTime() || 0)
       );
-initFeaturedCarousel();
+
+    // Refresh all website sections
+    initFeaturedCarousel();
     renderFilters();
     renderPosts();
     renderArchive();
@@ -701,7 +715,6 @@ initFeaturedCarousel();
     }
   }
 }
-
 
   if (filters) filters.addEventListener("click", event => {
     const button = event.target.closest("button[data-filter]");
