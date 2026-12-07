@@ -5,22 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RiaWrites Universe</title>
+
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #211b12;
-  color: #302416;
+  background: #241b12;
   font-family: Georgia, serif;
-}
-
-.universe {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  overflow: hidden;
-  background: #d9b77d;
 }
 
 .town {
@@ -30,114 +22,59 @@ body {
   background: url("assets/town-landscape.webp") center / 100% 100% no-repeat;
 }
 
-.destination {
+/* Invisible clickable areas over the existing image labels */
+.hotspot {
   position: absolute;
-  transform: translate(-50%, -50%);
   border: 0;
-  background: #f5dfb0;
-  color: #332313;
-  padding: 10px 17px;
+  background: transparent;
+  cursor: pointer;
   border-radius: 40px;
-  box-shadow: 0 3px 14px #38200a55;
-  font: italic bold clamp(12px, 1.35vw, 21px) Georgia, serif;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: transform .2s, box-shadow .2s;
 }
 
-.destination:hover,
-.destination:focus-visible {
-  transform: translate(-50%, -50%) scale(1.08);
-  box-shadow: 0 0 0 4px #e98b28aa, 0 5px 20px #38200a77;
-  outline: none;
+.hotspot:focus-visible {
+  outline: 3px solid #ff9b31;
+  outline-offset: 3px;
 }
 
-.destination small {
-  display: block;
-  font: normal clamp(10px, .9vw, 14px) Georgia, serif;
-  margin-top: 2px;
-}
-
-.pin {
-  position: absolute;
-  left: 50%;
-  bottom: -18px;
-  width: 17px;
-  height: 17px;
-  border: 4px solid white;
-  background: #ed861d;
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px #ed861d88;
-}
-
-.dear { left: 19.5%; top: 62%; }
-.work { left: 42%; top: 49%; }
-.little { left: 62.5%; top: 65%; }
-.figuring { left: 21.5%; top: 38%; }
-.life { left: 81%; top: 57%; }
-
-.toolbar {
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  right: 0;
-  top: 0;
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  padding: 16px;
-  pointer-events: none;
-}
-
-.toolbar button {
-  pointer-events: auto;
-  border: 1px solid #6a512c;
-  border-radius: 25px;
-  background: #f5e5c6ee;
-  color: #342514;
-  padding: 10px 17px;
-  font: 15px Georgia, serif;
-  cursor: pointer;
-}
+/* Positions based on your reference image */
+.dear { left: 12%; top: 57%; width: 13%; height: 10%; }
+.work { left: 33%; top: 45%; width: 17%; height: 10%; }
+.little { left: 54%; top: 61%; width: 16%; height: 10%; }
+.figuring { left: 13%; top: 32%; width: 17%; height: 10%; }
+.life { left: 73%; top: 52%; width: 15%; height: 10%; }
 
 .panel {
   display: none;
   position: fixed;
-  z-index: 5;
-  right: 22px;
-  bottom: 22px;
-  width: min(390px, calc(100% - 44px));
+  z-index: 10;
+  right: 24px;
+  bottom: 24px;
+  width: min(390px, calc(100% - 48px));
   padding: 25px;
-  border: 1px solid #a98a54;
-  border-radius: 15px;
   background: #f8edda;
-  box-shadow: 0 12px 45px #0008;
+  border: 1px solid #ad8b50;
+  border-radius: 16px;
+  color: #352515;
+  box-shadow: 0 12px 40px #0008;
 }
 
 .panel.open { display: block; }
 
-.panel h2 { margin: 0 0 8px; font-style: italic; }
+.panel h2 {
+  margin-top: 0;
+  font-style: italic;
+}
+
 .panel p { line-height: 1.6; }
 
 .panel button {
   border: 0;
-  background: #51451c;
-  color: white;
+  border-radius: 25px;
   padding: 10px 16px;
-  border-radius: 22px;
+  background: #55471d;
+  color: white;
   cursor: pointer;
-  margin: 5px 5px 0 0;
-}
-
-.footer {
-  position: absolute;
-  bottom: 3%;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-style: italic;
-  font-size: clamp(11px, 1.2vw, 18px);
-  text-shadow: 0 1px 5px #fff8;
+  margin: 5px;
 }
 
 @media (max-width: 650px) {
@@ -147,81 +84,55 @@ body {
     background-size: auto 100%;
     background-position: center;
   }
-
-  .destination {
-    font-size: 11px;
-    padding: 7px 9px;
-  }
-
-  .destination small { font-size: 9px; }
-  .pin { width: 12px; height: 12px; bottom: -13px; }
-
-  .toolbar {
-    justify-content: center;
-    padding: 8px;
-    gap: 5px;
-  }
-
-  .toolbar button { padding: 8px 10px; font-size: 12px; }
-  .footer { bottom: 12px; }
 }
 </style>
 </head>
 
 <body>
-<main class="universe">
-  <div class="town" id="town">
 
-    <nav class="toolbar" aria-label="Universe controls">
-      <button onclick="journey()">Take a Journey</button>
-      <button onclick="showMap()">Town Map</button>
-      <button onclick="showJournal()">My Journal</button>
-      <button onclick="resetTown()">Explore</button>
-    </nav>
+<main class="town">
 
-    <button class="destination figuring" onclick="openChapter(3)">
-      Figuring It Out
-      <small>— Observatory</small><span class="pin"></span>
-    </button>
+  <button class="hotspot figuring" aria-label="Figuring It Out" onclick="openChapter(3)"></button>
+  <button class="hotspot work" aria-label="Work in Progress" onclick="openChapter(1)"></button>
+  <button class="hotspot dear" aria-label="Dear Me" onclick="openChapter(0)"></button>
+  <button class="hotspot little" aria-label="Little Things" onclick="openChapter(2)"></button>
+  <button class="hotspot life" aria-label="Life Lately" onclick="openChapter(4)"></button>
 
-    <button class="destination work" onclick="openChapter(1)">
-      Work in Progress
-      <small>— Hill Road</small><span class="pin"></span>
-    </button>
+  <!-- Existing image controls are preserved visually.
+       These invisible areas make them clickable. -->
+  <button class="hotspot" style="left:0;bottom:0;width:16%;height:12%"
+    aria-label="Town Map" onclick="showMap()"></button>
 
-    <button class="destination dear" onclick="openChapter(0)">
-      Dear Me
-      <small>— Old Ghats</small><span class="pin"></span>
-    </button>
+  <button class="hotspot" style="right:0;bottom:0;width:18%;height:12%"
+    aria-label="My Journal" onclick="showJournal()"></button>
 
-    <button class="destination little" onclick="openChapter(2)">
-      Little Things
-      <small>— Old Courtyard</small><span class="pin"></span>
-    </button>
+  <button class="hotspot" style="left:33%;top:32%;width:18%;height:8%"
+    aria-label="Explore the Town" onclick="closePanel()"></button>
 
-    <button class="destination life" onclick="openChapter(4)">
-      Life Lately
-      <small>— Old Bazaar</small><span class="pin"></span>
-    </button>
+  <button class="hotspot" style="left:49%;top:32%;width:17%;height:8%"
+    aria-label="Take a Journey" onclick="journey()"></button>
 
-    <div class="footer">Explore the chapters. Find a story. Stay awhile.</div>
-  </div>
 </main>
 
 <section class="panel" id="panel" aria-live="polite">
-  <h2 id="panelTitle">Welcome</h2>
-  <p id="panelText">Choose a destination and discover its stories.</p>
+  <h2 id="panelTitle"></h2>
+  <p id="panelText"></p>
   <button onclick="closePanel()">Return to Town</button>
   <button onclick="nextChapter()">Next Destination →</button>
 </section>
 
 <script>
 const chapters = [
-  ["Dear Me", "Old Ghats", "A quiet corner for letters, reflections and conversations with yourself."],
-  ["Work in Progress", "Hill Road", "A reminder that becoming is a journey, not a destination."],
-  ["Little Things", "Old Courtyard", "A place for small joys, everyday details and moments worth keeping."],
-  ["Figuring It Out", "Observatory", "Questions, discoveries and the beauty of not having everything figured out."],
-  ["Life Lately", "Old Bazaar", "Recent stories, everyday adventures and little snapshots of life."]
+  ["Dear Me — Old Ghats",
+   "A quiet corner for letters, reflections and conversations with yourself."],
+  ["Work in Progress — Hill Road",
+   "A reminder that becoming is a journey, not a destination."],
+  ["Little Things — Old Courtyard",
+   "A place for small joys, everyday details and moments worth keeping."],
+  ["Figuring It Out — Observatory",
+   "Questions, discoveries and the beauty of not having everything figured out."],
+  ["Life Lately — Old Bazaar",
+   "Recent stories, everyday adventures and little snapshots of life."]
 ];
 
 let current = 0;
@@ -230,9 +141,8 @@ const visited = new Set();
 function openChapter(index) {
   current = index;
   visited.add(index);
-  document.getElementById("panelTitle").textContent =
-    chapters[index][0] + " — " + chapters[index][1];
-  document.getElementById("panelText").textContent = chapters[index][2];
+  document.getElementById("panelTitle").textContent = chapters[index][0];
+  document.getElementById("panelText").textContent = chapters[index][1];
   document.getElementById("panel").classList.add("open");
 }
 
@@ -251,22 +161,17 @@ function journey() {
 function showMap() {
   document.getElementById("panelTitle").textContent = "Town Map";
   document.getElementById("panelText").textContent =
-    "Five destinations await. Select any glowing marker on the town to visit its chapter.";
+    "Explore all five destinations by selecting their markers on the town.";
   document.getElementById("panel").classList.add("open");
 }
 
 function showJournal() {
   document.getElementById("panelTitle").textContent = "My Journal";
   document.getElementById("panelText").textContent =
-    "Destinations discovered: " + visited.size + " of 5. " +
-    (visited.size ? [...visited].map(i => chapters[i][0]).join(" · ") : "Your journey is just beginning.");
+    "You have discovered " + visited.size + " of 5 destinations.";
   document.getElementById("panel").classList.add("open");
 }
-
-function resetTown() {
-  closePanel();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
 </script>
+
 </body>
 </html>
