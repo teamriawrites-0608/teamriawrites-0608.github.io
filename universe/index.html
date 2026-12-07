@@ -5,10 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7e8ca">
+
 <title>RiaWrites Universe</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -16,11 +23,13 @@ body {
   font-family: Georgia, serif;
 }
 
+/* MAIN TOWN */
+
 .universe {
   position: relative;
   width: 100%;
   max-width: 1800px;
-  margin: auto;
+  margin: 0 auto;
   aspect-ratio: 1648 / 928;
   overflow: hidden;
 }
@@ -32,6 +41,8 @@ body {
   object-fit: contain;
 }
 
+/* INVISIBLE INTERACTIVE HOTSPOTS */
+
 .hotspot {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -40,6 +51,7 @@ body {
   cursor: pointer;
   border-radius: 40px;
   z-index: 2;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .hotspot:focus-visible {
@@ -47,27 +59,92 @@ body {
   box-shadow: 0 0 0 5px #8b4b2f;
 }
 
-.dear-me { left:19.5%; top:62%; width:19%; height:13%; }
-.work { left:42%; top:51%; width:19%; height:13%; }
-.little-things { left:63%; top:63%; width:19%; height:13%; }
-.figuring { left:22%; top:39%; width:20%; height:13%; }
-.life-lately { left:82%; top:59%; width:19%; height:13%; }
+/* Five destinations */
 
-.explore { left:43%; top:35.5%; width:17%; height:7%; }
-.journey { left:58%; top:35.5%; width:16%; height:7%; }
-.town-map { left:10%; top:92%; width:15%; height:7%; }
-.journal { left:91%; top:92%; width:16%; height:7%; }
+.dear-me {
+  left: 19.5%;
+  top: 62%;
+  width: 19%;
+  height: 13%;
+}
 
-/* Chapter scene */
+.work {
+  left: 42%;
+  top: 51%;
+  width: 19%;
+  height: 13%;
+}
+
+.little-things {
+  left: 63%;
+  top: 63%;
+  width: 19%;
+  height: 13%;
+}
+
+.figuring {
+  left: 22%;
+  top: 39%;
+  width: 20%;
+  height: 13%;
+}
+
+.life-lately {
+  left: 82%;
+  top: 59%;
+  width: 19%;
+  height: 13%;
+}
+
+/* Main navigation */
+
+.explore {
+  left: 43%;
+  top: 35.5%;
+  width: 17%;
+  height: 7%;
+}
+
+.journey {
+  left: 58%;
+  top: 35.5%;
+  width: 16%;
+  height: 7%;
+}
+
+.town-map {
+  left: 10%;
+  top: 92%;
+  width: 15%;
+  height: 7%;
+}
+
+.journal {
+  left: 91%;
+  top: 92%;
+  width: 16%;
+  height: 7%;
+}
+
+/* CHAPTER SCENES */
+
 .chapter {
   position: fixed;
   inset: 0;
   z-index: 20;
   display: none;
   overflow-y: auto;
+  overscroll-behavior: contain;
+
   background:
     linear-gradient(180deg, #453a2b22, #35271966),
-    linear-gradient(135deg, #b69a70, #e8d5ae 48%, #8c7657);
+    linear-gradient(
+      135deg,
+      #b69a70,
+      #e8d5ae 48%,
+      #8c7657
+    );
+
   color: #423326;
 }
 
@@ -75,21 +152,31 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: appear .6s ease;
+  animation: appear 0.6s ease;
 }
 
 @keyframes appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
+
+/* Chapter content panel */
 
 .chapter-content {
   width: min(760px, 90%);
   margin: 35px auto;
   padding: clamp(25px, 5vw, 60px);
+
   text-align: center;
+
   background: #f7ecd7ed;
   border: 1px solid #b89b70;
+
   box-shadow: 0 20px 70px #281b1266;
 }
 
@@ -129,16 +216,26 @@ body {
   background: #b89b70;
 }
 
+/* ACTION BUTTONS */
+
 .action-button {
   display: inline-block;
   margin: 8px;
   padding: 13px 24px;
+
   border: 1px solid #795a3c;
   background: #795a3c;
   color: #fff7e9;
+
   font: 13px Georgia, serif;
   letter-spacing: 1px;
+
   cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.action-button:hover {
+  background: #63442e;
 }
 
 .action-button.secondary {
@@ -146,20 +243,34 @@ body {
   color: #795a3c;
 }
 
+.action-button.secondary:hover {
+  background: #795a3c;
+  color: #fff7e9;
+}
+
+/* LETTER */
+
 .letter {
   display: none;
+
   max-width: 500px;
   margin: 30px auto 10px;
   padding: 30px;
+
   background: #fff9eb;
   border: 1px solid #ddc9a5;
+
   text-align: left;
   line-height: 2;
+
   box-shadow: 0 8px 25px #6b4a2530;
-  animation: appear .5s ease;
+
+  animation: appear 0.5s ease;
 }
 
-.letter.open { display: block; }
+.letter.open {
+  display: block;
+}
 
 .letter h2 {
   text-align: center;
@@ -175,35 +286,57 @@ body {
   color: #805b3d;
 }
 
+/* HIDDEN MESSAGE */
+
 .hidden-message {
   display: none;
+
   margin: 22px auto 0;
   padding: 18px;
   max-width: 430px;
+
   background: #ead9b9;
   color: #65472f;
+
   font-style: italic;
   line-height: 1.8;
+
+  animation: appear 0.5s ease;
 }
 
-.hidden-message.open { display: block; }
+.hidden-message.open {
+  display: block;
+}
+
+/* RETURN BUTTON */
 
 .chapter-close {
   position: fixed;
   top: 20px;
   right: 22px;
+
   border: 1px solid #f4e7ce;
   padding: 11px 18px;
+
   background: #f7ecd7;
   color: #65472f;
+
   font: 13px Georgia, serif;
   cursor: pointer;
+
   z-index: 21;
 }
 
-@media(max-width:600px) {
+.chapter-close:hover {
+  background: #fff9eb;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
   .universe {
-    min-height: 100vh;
+    width: 100%;
     aspect-ratio: auto;
     background: #e8d5ae;
   }
@@ -213,188 +346,390 @@ body {
     height: auto;
   }
 
+  .chapter {
+    align-items: flex-start;
+  }
+
   .chapter-content {
+    width: 92%;
+    margin: 65px auto 30px;
     padding: 28px 20px;
   }
 
-  .chapter-description { font-size: 15px; }
-  .letter { padding: 20px; }
+  .chapter-description {
+    font-size: 15px;
+  }
+
+  .letter {
+    padding: 20px;
+    font-size: 14px;
+  }
+
+  .chapter-close {
+    top: 12px;
+    right: 12px;
+    padding: 10px 14px;
+  }
 }
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- MAIN RIAWRITES TOWN -->
+
 <main class="universe" aria-label="RiaWrites Universe">
 
-<img class="town-art"
-src="assets/town-landscape.webp"
-alt="The RiaWrites heritage town at sunset">
+  <img
+    class="town-art"
+    src="assets/town-landscape.webp"
+    alt="The RiaWrites heritage town at sunset"
+  >
 
-<!-- Destination hotspots -->
-<button class="hotspot dear-me" onclick="openDearMe()"
-aria-label="Dear Me — Old Ghats"></button>
+  <!-- FIVE DESTINATIONS -->
 
-<button class="hotspot work" onclick="openOther('Work in Progress','Hill Road')"
-aria-label="Work in Progress"></button>
+  <button
+    class="hotspot dear-me"
+    onclick="openDearMe()"
+    aria-label="Dear Me — Old Ghats"
+  ></button>
 
-<button class="hotspot little-things" onclick="openOther('Little Things','Old Courtyard')"
-aria-label="Little Things"></button>
+  <button
+    class="hotspot work"
+    onclick="openOther('Work in Progress', 'Hill Road')"
+    aria-label="Work in Progress — Hill Road"
+  ></button>
 
-<button class="hotspot figuring" onclick="openOther('Figuring It Out','Observatory')"
-aria-label="Figuring It Out"></button>
+  <button
+    class="hotspot little-things"
+    onclick="openOther('Little Things', 'Old Courtyard')"
+    aria-label="Little Things — Old Courtyard"
+  ></button>
 
-<button class="hotspot life-lately" onclick="openOther('Life Lately','Old Bazaar')"
-aria-label="Life Lately"></button>
+  <button
+    class="hotspot figuring"
+    onclick="openOther('Figuring It Out', 'Observatory')"
+    aria-label="Figuring It Out — Observatory"
+  ></button>
 
-<button class="hotspot explore" onclick="closeChapter()"
-aria-label="Explore the Town"></button>
+  <button
+    class="hotspot life-lately"
+    onclick="openOther('Life Lately', 'Old Bazaar')"
+    aria-label="Life Lately — Old Bazaar"
+  ></button>
 
-<button class="hotspot journey" onclick="openJourney()"
-aria-label="Take a Journey"></button>
+  <!-- MAIN NAVIGATION -->
 
-<button class="hotspot town-map" onclick="openMap()"
-aria-label="Town Map"></button>
+  <button
+    class="hotspot explore"
+    onclick="closeChapter()"
+    aria-label="Explore the Town"
+  ></button>
 
-<button class="hotspot journal" onclick="openJournal()"
-aria-label="My Journal"></button>
+  <button
+    class="hotspot journey"
+    onclick="openJourney()"
+    aria-label="Take a Journey"
+  ></button>
+
+  <button
+    class="hotspot town-map"
+    onclick="openMap()"
+    aria-label="Town Map"
+  ></button>
+
+  <button
+    class="hotspot journal"
+    onclick="openJournal()"
+    aria-label="My Journal"
+  ></button>
 
 </main>
 
-<!-- Dear Me chapter -->
-<section class="chapter" id="dearMe" aria-hidden="true">
 
-<button class="chapter-close" onclick="closeChapter()">
-← Return to Town
-</button>
+<!-- DEAR ME: THE OLD GHATS -->
 
-<div class="chapter-content">
+<section
+  class="chapter"
+  id="dearMe"
+  aria-hidden="true"
+  aria-label="Dear Me chapter"
+>
 
-<div class="chapter-eyebrow">A letter to yourself</div>
+  <button
+    class="chapter-close"
+    onclick="closeChapter()"
+  >
+    ← Return to Town
+  </button>
 
-<h1>Dear Me</h1>
+  <div class="chapter-content">
 
-<div class="chapter-location">The Old Ghats</div>
+    <div class="chapter-eyebrow">
+      A letter to yourself
+    </div>
 
-<div class="chapter-divider"></div>
+    <h1>Dear Me</h1>
 
-<p class="chapter-description">
-Somewhere beside the river, where the world slows down
-and the water carries away the noise, there is a little
-corner just for you.
+    <div class="chapter-location">
+      The Old Ghats
+    </div>
 
-A place to pause, reflect, remember and be kind to
-the person you are becoming.
-</p>
+    <div class="chapter-divider"></div>
 
-<button class="action-button" id="openLetter"
-onclick="toggleLetter()">
-Open My Letter
-</button>
+    <p class="chapter-description">
+      Somewhere beside the river, where the world slows down
+      and the water carries away the noise, there is a little
+      corner just for you.
 
-<div class="letter" id="letter">
-<h2>Dear Me,</h2>
+      A place to pause, reflect, remember and be kind to
+      the person you are becoming.
+    </p>
 
-<p>
-I hope you remember to be gentle with yourself.
+    <button
+      class="action-button"
+      id="openLetter"
+      onclick="toggleLetter()"
+    >
+      Open My Letter
+    </button>
 
-Not every day needs to be extraordinary.
-Not every question needs an immediate answer.
-And not every step needs to be perfect.
+    <!-- PERSONAL LETTER -->
 
-Look how far you've come. Give yourself the same
-patience and kindness that you so freely give
-to everyone else.
+    <div class="letter" id="letter">
 
-Keep dreaming. Keep becoming. And don't forget
-to enjoy the little moments along the way.
-</p>
+      <h2>Dear Me,</h2>
 
-<p class="letter-signature">
-With love,<br>
-Yourself ♡
-</p>
+      <p>
+        I hope you remember to be gentle with yourself.
 
-<button class="action-button secondary"
-onclick="revealMessage()">
-A little something for you
-</button>
+        Not every day needs to be extraordinary.
+        Not every question needs an immediate answer.
+        And not every step needs to be perfect.
 
-<div class="hidden-message" id="hiddenMessage">
-You are allowed to be a work in progress
-and still be proud of yourself.
-</div>
+        Look how far you've come. Give yourself the same
+        patience and kindness that you so freely give
+        to everyone else.
 
-</div>
+        Keep dreaming. Keep becoming. And don't forget
+        to enjoy the little moments along the way.
+      </p>
 
-</div>
+      <p class="letter-signature">
+        With love,<br>
+        Yourself ♡
+      </p>
+
+      <div style="text-align:center;">
+
+        <button
+          class="action-button secondary"
+          onclick="revealMessage()"
+        >
+          A little something for you
+        </button>
+
+      </div>
+
+      <!-- SECRET MESSAGE -->
+
+      <div
+        class="hidden-message"
+        id="hiddenMessage"
+      >
+        You are allowed to be a work in progress
+        and still be proud of yourself.
+      </div>
+
+    </div>
+
+  </div>
+
 </section>
 
-<!-- General information panel for the other chapters -->
-<section class="chapter" id="otherChapter">
-<button class="chapter-close" onclick="closeChapter()">
-← Return to Town
-</button>
-<div class="chapter-content">
-<div class="chapter-eyebrow">Explore another corner</div>
-<h1 id="otherTitle"></h1>
-<div class="chapter-location" id="otherLocation"></div>
-<div class="chapter-divider"></div>
-<p class="chapter-description" id="otherDescription"></p>
-</div>
+
+<!-- OTHER DESTINATIONS -->
+
+<section
+  class="chapter"
+  id="otherChapter"
+  aria-hidden="true"
+  aria-label="Another RiaWrites destination"
+>
+
+  <button
+    class="chapter-close"
+    onclick="closeChapter()"
+  >
+    ← Return to Town
+  </button>
+
+  <div class="chapter-content">
+
+    <div class="chapter-eyebrow">
+      Explore another corner
+    </div>
+
+    <h1 id="otherTitle"></h1>
+
+    <div
+      class="chapter-location"
+      id="otherLocation"
+    ></div>
+
+    <div class="chapter-divider"></div>
+
+    <p
+      class="chapter-description"
+      id="otherDescription"
+    ></p>
+
+  </div>
+
 </section>
+
 
 <script>
+
+/* CHAPTER ELEMENTS */
+
 const dearMe = document.getElementById("dearMe");
 const otherChapter = document.getElementById("otherChapter");
 
+
+/* OPEN DEAR ME */
+
 function openDearMe() {
+
+  closeChapter();
+
   dearMe.classList.add("open");
   dearMe.setAttribute("aria-hidden", "false");
+
   document.body.style.overflow = "hidden";
+
 }
 
+
+/* OPEN OTHER DESTINATIONS */
+
 function openOther(title, location) {
+
+  closeChapter();
+
   document.getElementById("otherTitle").textContent = title;
+
   document.getElementById("otherLocation").textContent = location;
 
   document.getElementById("otherDescription").textContent =
     "This corner of the RiaWrites Universe is waiting to be explored. Its stories and experiences are coming soon.";
 
   otherChapter.classList.add("open");
+  otherChapter.setAttribute("aria-hidden", "false");
+
   document.body.style.overflow = "hidden";
+
 }
+
+
+/* CLOSE ALL CHAPTERS */
 
 function closeChapter() {
+
   dearMe.classList.remove("open");
   otherChapter.classList.remove("open");
+
   dearMe.setAttribute("aria-hidden", "true");
+  otherChapter.setAttribute("aria-hidden", "true");
+
   document.body.style.overflow = "";
+
 }
+
+
+/* OPEN AND CLOSE THE LETTER */
 
 function toggleLetter() {
-  document.getElementById("letter").classList.toggle("open");
+
+  const letter = document.getElementById("letter");
+  const button = document.getElementById("openLetter");
+
+  const isOpen = letter.classList.toggle("open");
+
+  button.textContent = isOpen
+    ? "Close My Letter"
+    : "Open My Letter";
+
 }
+
+
+/* REVEAL THE SECRET MESSAGE */
 
 function revealMessage() {
-  document.getElementById("hiddenMessage").classList.add("open");
+
+  document
+    .getElementById("hiddenMessage")
+    .classList.add("open");
+
 }
+
+
+/* TAKE A JOURNEY */
 
 function openJourney() {
+
   openDearMe();
+
 }
+
+
+/* TOWN MAP */
 
 function openMap() {
-  openOther("Town Map", "Five destinations");
+
+  openOther(
+    "Town Map",
+    "Five destinations"
+  );
+
 }
+
+
+/* MY JOURNAL */
 
 function openJournal() {
-  openOther("My Journal", "Your personal collection");
+
+  openOther(
+    "My Journal",
+    "Your personal collection"
+  );
+
 }
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeChapter();
+
+/* ESCAPE KEY CLOSES THE CHAPTER */
+
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape") {
+    closeChapter();
+  }
+
 });
+
 </script>
 
 </body>
