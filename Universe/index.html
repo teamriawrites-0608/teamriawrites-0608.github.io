@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RiaWrites Universe</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #211b12;
+  color: #302416;
+  font-family: Georgia, serif;
+}
+
+.universe {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #d9b77d;
+}
+
+.town {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1648 / 928;
+  background: url("assets/town-landscape.webp") center / 100% 100% no-repeat;
+}
+
+.destination {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 0;
+  background: #f5dfb0;
+  color: #332313;
+  padding: 10px 17px;
+  border-radius: 40px;
+  box-shadow: 0 3px 14px #38200a55;
+  font: italic bold clamp(12px, 1.35vw, 21px) Georgia, serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.destination:hover,
+.destination:focus-visible {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 0 0 4px #e98b28aa, 0 5px 20px #38200a77;
+  outline: none;
+}
+
+.destination small {
+  display: block;
+  font: normal clamp(10px, .9vw, 14px) Georgia, serif;
+  margin-top: 2px;
+}
+
+.pin {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  width: 17px;
+  height: 17px;
+  border: 4px solid white;
+  background: #ed861d;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #ed861d88;
+}
+
+.dear { left: 19.5%; top: 62%; }
+.work { left: 42%; top: 49%; }
+.little { left: 62.5%; top: 65%; }
+.figuring { left: 21.5%; top: 38%; }
+.life { left: 81%; top: 57%; }
+
+.toolbar {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px;
+  pointer-events: none;
+}
+
+.toolbar button {
+  pointer-events: auto;
+  border: 1px solid #6a512c;
+  border-radius: 25px;
+  background: #f5e5c6ee;
+  color: #342514;
+  padding: 10px 17px;
+  font: 15px Georgia, serif;
+  cursor: pointer;
+}
+
+.panel {
+  display: none;
+  position: fixed;
+  z-index: 5;
+  right: 22px;
+  bottom: 22px;
+  width: min(390px, calc(100% - 44px));
+  padding: 25px;
+  border: 1px solid #a98a54;
+  border-radius: 15px;
+  background: #f8edda;
+  box-shadow: 0 12px 45px #0008;
+}
+
+.panel.open { display: block; }
+
+.panel h2 { margin: 0 0 8px; font-style: italic; }
+.panel p { line-height: 1.6; }
+
+.panel button {
+  border: 0;
+  background: #51451c;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 22px;
+  cursor: pointer;
+  margin: 5px 5px 0 0;
+}
+
+.footer {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-style: italic;
+  font-size: clamp(11px, 1.2vw, 18px);
+  text-shadow: 0 1px 5px #fff8;
+}
+
+@media (max-width: 650px) {
+  .town {
+    min-height: 100vh;
+    aspect-ratio: auto;
+    background-size: auto 100%;
+    background-position: center;
+  }
+
+  .destination {
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+
+  .destination small { font-size: 9px; }
+  .pin { width: 12px; height: 12px; bottom: -13px; }
+
+  .toolbar {
+    justify-content: center;
+    padding: 8px;
+    gap: 5px;
+  }
+
+  .toolbar button { padding: 8px 10px; font-size: 12px; }
+  .footer { bottom: 12px; }
+}
+</style>
+</head>
+
+<body>
+<main class="universe">
+  <div class="town" id="town">
+
+    <nav class="toolbar" aria-label="Universe controls">
+      <button onclick="journey()">Take a Journey</button>
+      <button onclick="showMap()">Town Map</button>
+      <button onclick="showJournal()">My Journal</button>
+      <button onclick="resetTown()">Explore</button>
+    </nav>
+
+    <button class="destination figuring" onclick="openChapter(3)">
+      Figuring It Out
+      <small>— Observatory</small><span class="pin"></span>
+    </button>
+
+    <button class="destination work" onclick="openChapter(1)">
+      Work in Progress
+      <small>— Hill Road</small><span class="pin"></span>
+    </button>
+
+    <button class="destination dear" onclick="openChapter(0)">
+      Dear Me
+      <small>— Old Ghats</small><span class="pin"></span>
+    </button>
+
+    <button class="destination little" onclick="openChapter(2)">
+      Little Things
+      <small>— Old Courtyard</small><span class="pin"></span>
+    </button>
+
+    <button class="destination life" onclick="openChapter(4)">
+      Life Lately
+      <small>— Old Bazaar</small><span class="pin"></span>
+    </button>
+
+    <div class="footer">Explore the chapters. Find a story. Stay awhile.</div>
+  </div>
+</main>
+
+<section class="panel" id="panel" aria-live="polite">
+  <h2 id="panelTitle">Welcome</h2>
+  <p id="panelText">Choose a destination and discover its stories.</p>
+  <button onclick="closePanel()">Return to Town</button>
+  <button onclick="nextChapter()">Next Destination →</button>
+</section>
+
+<script>
+const chapters = [
+  ["Dear Me", "Old Ghats", "A quiet corner for letters, reflections and conversations with yourself."],
+  ["Work in Progress", "Hill Road", "A reminder that becoming is a journey, not a destination."],
+  ["Little Things", "Old Courtyard", "A place for small joys, everyday details and moments worth keeping."],
+  ["Figuring It Out", "Observatory", "Questions, discoveries and the beauty of not having everything figured out."],
+  ["Life Lately", "Old Bazaar", "Recent stories, everyday adventures and little snapshots of life."]
+];
+
+let current = 0;
+const visited = new Set();
+
+function openChapter(index) {
+  current = index;
+  visited.add(index);
+  document.getElementById("panelTitle").textContent =
+    chapters[index][0] + " — " + chapters[index][1];
+  document.getElementById("panelText").textContent = chapters[index][2];
+  document.getElementById("panel").classList.add("open");
+}
+
+function closePanel() {
+  document.getElementById("panel").classList.remove("open");
+}
+
+function nextChapter() {
+  openChapter((current + 1) % chapters.length);
+}
+
+function journey() {
+  openChapter(0);
+}
+
+function showMap() {
+  document.getElementById("panelTitle").textContent = "Town Map";
+  document.getElementById("panelText").textContent =
+    "Five destinations await. Select any glowing marker on the town to visit its chapter.";
+  document.getElementById("panel").classList.add("open");
+}
+
+function showJournal() {
+  document.getElementById("panelTitle").textContent = "My Journal";
+  document.getElementById("panelText").textContent =
+    "Destinations discovered: " + visited.size + " of 5. " +
+    (visited.size ? [...visited].map(i => chapters[i][0]).join(" · ") : "Your journey is just beginning.");
+  document.getElementById("panel").classList.add("open");
+}
+
+function resetTown() {
+  closePanel();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
