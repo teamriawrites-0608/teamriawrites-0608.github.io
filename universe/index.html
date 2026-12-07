@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5efe3">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7e8ca">
   <title>RiaWrites Universe</title>
 
   <style>
@@ -14,126 +14,307 @@
 
     body {
       margin: 0;
-      min-height: 100vh;
-      background: #f5efe3;
-      color: #40372e;
+      background: #f7e8ca;
       font-family: Georgia, serif;
     }
 
-    header {
-      padding: 24px 7%;
-      border-bottom: 1px solid #d8cbb8;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
-      font-size: 23px;
-      letter-spacing: 1px;
-    }
-
-    nav a {
-      color: #65594c;
-      text-decoration: none;
-      margin-left: 24px;
-      font: 13px Arial, sans-serif;
-    }
-
-    main {
-      max-width: 1100px;
-      margin: auto;
-      padding: 90px 24px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      color: #a56d49;
-      font: 12px Arial, sans-serif;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: clamp(42px, 7vw, 76px);
-      font-weight: normal;
-      margin: 22px 0;
-    }
-
-    .intro {
-      max-width: 540px;
+    .universe {
+      width: 100%;
+      max-width: 1800px;
       margin: 0 auto;
-      color: #75685a;
-      font-size: 18px;
-      line-height: 1.8;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1648 / 928;
     }
 
-    .town {
-      margin-top: 65px;
-      padding: 65px 20px;
-      background: #e9ddca;
-      border: 1px solid #d5c5ad;
-      border-radius: 4px;
+    .town-art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
-    .town p {
-      color: #766653;
-      font-size: 16px;
+    .hotspot {
+      position: absolute;
+      display: block;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 40px;
+      transform: translate(-50%, -50%);
+      z-index: 2;
     }
 
-    .town-button {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 14px 26px;
-      background: #9b6547;
-      color: white;
-      text-decoration: none;
-      font: 13px Arial, sans-serif;
-      letter-spacing: 1px;
-      border-radius: 2px;
+    .hotspot:focus-visible {
+      outline: 3px solid #fff4d8;
+      box-shadow: 0 0 0 5px #8b4b2f;
     }
 
-    footer {
-      padding: 30px;
+    /* Five destination labels */
+    .dear-me {
+      left: 19.5%;
+      top: 62%;
+      width: 19%;
+      height: 13%;
+    }
+
+    .work {
+      left: 42%;
+      top: 51%;
+      width: 19%;
+      height: 13%;
+    }
+
+    .little-things {
+      left: 63%;
+      top: 63%;
+      width: 19%;
+      height: 13%;
+    }
+
+    .figuring {
+      left: 22%;
+      top: 39%;
+      width: 20%;
+      height: 13%;
+    }
+
+    .life-lately {
+      left: 82%;
+      top: 59%;
+      width: 19%;
+      height: 13%;
+    }
+
+    /* Main navigation controls */
+    .explore {
+      left: 43%;
+      top: 35.5%;
+      width: 17%;
+      height: 7%;
+    }
+
+    .journey {
+      left: 58%;
+      top: 35.5%;
+      width: 16%;
+      height: 7%;
+    }
+
+    .town-map {
+      left: 10%;
+      top: 92%;
+      width: 15%;
+      height: 7%;
+    }
+
+    .journal {
+      left: 91%;
+      top: 92%;
+      width: 16%;
+      height: 7%;
+    }
+
+    .message {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(38, 28, 20, 0.45);
+    }
+
+    .message.open {
+      display: flex;
+    }
+
+    .message-card {
+      width: min(440px, 100%);
+      padding: 35px 28px;
       text-align: center;
-      color: #928575;
-      font: 12px Arial, sans-serif;
+      background: #f8ebd3;
+      border: 1px solid #c9a77a;
+      box-shadow: 0 15px 50px #24180e55;
+    }
+
+    .message-card h2 {
+      color: #583b28;
+      font-size: 30px;
+      font-weight: normal;
+      margin: 0 0 12px;
+    }
+
+    .message-card p {
+      color: #74604a;
+      line-height: 1.7;
+    }
+
+    .close {
+      margin-top: 15px;
+      padding: 11px 25px;
+      border: 0;
+      background: #684a2e;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .universe {
+        width: 100%;
+      }
+
+      .message-card h2 {
+        font-size: 23px;
+      }
+
+      .message-card {
+        padding: 24px 18px;
+      }
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <div class="brand">RiaWrites</div>
-    <nav>
-      <a href="../index.html">Home</a>
-      <a href="../stories.html">Stories</a>
-    </nav>
-  </header>
 
-  <main>
-    <div class="eyebrow">Welcome to another little world</div>
+  <main class="universe" aria-label="RiaWrites Universe">
 
-    <h1>The RiaWrites Universe</h1>
+    <img
+      class="town-art"
+      src="assets/town-landscape.webp"
+      alt="The RiaWrites heritage town at sunset, with five destinations across the landscape."
+    >
 
-    <p class="intro">
-      Somewhere Between Dreaming & Doing.
-      A little world of thoughts, stories and everything in between.
-    </p>
+    <!-- Five destinations -->
+    <button class="hotspot dear-me" data-title="Dear Me"
+      data-description="Welcome to the Old Ghats. A quiet place for letters to yourself, reflections and reminders of who you are.">
+      <span hidden>Explore Dear Me — Old Ghats</span>
+    </button>
 
-    <section class="town">
-      <h2>Our little town is taking shape.</h2>
-      <p>Five destinations. Countless stories. One world to explore.</p>
-      <a class="town-button" href="#destinations">Explore what's coming</a>
+    <button class="hotspot work" data-title="Work in Progress"
+      data-description="Follow the Hill Road. A place for growth, unfinished dreams, lessons and everything still becoming.">
+      <span hidden>Explore Work in Progress — Hill Road</span>
+    </button>
+
+    <button class="hotspot little-things" data-title="Little Things"
+      data-description="Enter the Old Courtyard. Find beauty in small moments, ordinary days and the things we often overlook.">
+      <span hidden>Explore Little Things — Old Courtyard</span>
+    </button>
+
+    <button class="hotspot figuring" data-title="Figuring It Out"
+      data-description="Look towards the Observatory. A space for questions, discoveries, uncertainty and new perspectives.">
+      <span hidden>Explore Figuring It Out — Observatory</span>
+    </button>
+
+    <button class="hotspot life-lately" data-title="Life Lately"
+      data-description="Wander through the Old Bazaar. A collection of recent stories, everyday experiences and life as it happens.">
+      <span hidden>Explore Life Lately — Old Bazaar</span>
+    </button>
+
+    <!-- Main controls -->
+    <button class="hotspot explore" data-title="Explore the Town"
+      data-description="Take your time exploring the five corners of the RiaWrites Universe. Select any destination to discover its stories.">
+      <span hidden>Explore the Town</span>
+    </button>
+
+    <button class="hotspot journey" data-action="journey">
+      <span hidden>Take a Journey through all five destinations</span>
+    </button>
+
+    <button class="hotspot town-map" data-action="map">
+      <span hidden>Open Town Map</span>
+    </button>
+
+    <button class="hotspot journal" data-action="journal">
+      <span hidden>Open My Journal</span>
+    </button>
+
+    <!-- Destination information panel -->
+    <section class="message" id="message" aria-modal="true"
+      role="dialog" aria-labelledby="message-title">
+      <div class="message-card">
+        <h2 id="message-title">Welcome</h2>
+        <p id="message-description"></p>
+        <button class="close" id="close-message">Return to Town</button>
+      </div>
     </section>
 
-    <section id="destinations">
-      <h2>Five little corners of life</h2>
-      <p>Dear Me · Work in Progress · Little Things · Figuring It Out · Life Lately</p>
-    </section>
   </main>
 
-  <footer>Made with love by RiaWrites</footer>
+  <script>
+    const message = document.getElementById("message");
+    const messageTitle = document.getElementById("message-title");
+    const messageDescription = document.getElementById("message-description");
+
+    const destinations = [
+      "Dear Me",
+      "Work in Progress",
+      "Little Things",
+      "Figuring It Out",
+      "Life Lately"
+    ];
+
+    let journeyIndex = 0;
+
+    function openMessage(title, description) {
+      messageTitle.textContent = title;
+      messageDescription.textContent = description;
+      message.classList.add("open");
+      document.getElementById("close-message").focus();
+    }
+
+    function closeMessage() {
+      message.classList.remove("open");
+    }
+
+    document.querySelectorAll(".hotspot").forEach(button => {
+      button.addEventListener("click", () => {
+        if (button.dataset.action === "journey") {
+          journeyIndex = 0;
+          openMessage(
+            "Take a Journey",
+            "Your journey begins at " + destinations[journeyIndex] +
+            ". Explore each chapter at your own pace."
+          );
+          return;
+        }
+
+        if (button.dataset.action === "map") {
+          openMessage(
+            "Town Map",
+            "Five destinations await: Dear Me, Work in Progress, Little Things, Figuring It Out and Life Lately. Select a destination on the town illustration to visit it."
+          );
+          return;
+        }
+
+        if (button.dataset.action === "journal") {
+          openMessage(
+            "My Journal",
+            "Your personal collection of discoveries and favourite moments will live here. This feature will be developed in a later stage."
+          );
+          return;
+        }
+
+        openMessage(
+          button.dataset.title,
+          button.dataset.description
+        );
+      });
+    });
+
+    document.getElementById("close-message")
+      .addEventListener("click", closeMessage);
+
+    message.addEventListener("click", event => {
+      if (event.target === message) closeMessage();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMessage();
+    });
+  </script>
+
 </body>
 </html>
-
