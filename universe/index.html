@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7e8ca">
 
-<title>RiaWrites Universe</title>
+<title>Dear Me | RiaWrites Universe</title>
 
 <style>
 * {
@@ -23,13 +23,19 @@ body {
   font-family: Georgia, serif;
 }
 
-/* MAIN TOWN */
+button, textarea {
+  font: inherit;
+}
+
+/* =================================
+   ORIGINAL RIAWRITES TOWN
+================================= */
 
 .universe {
   position: relative;
   width: 100%;
   max-width: 1800px;
-  margin: 0 auto;
+  margin: auto;
   aspect-ratio: 1648 / 928;
   overflow: hidden;
 }
@@ -40,8 +46,6 @@ body {
   height: 100%;
   object-fit: contain;
 }
-
-/* INVISIBLE INTERACTIVE HOTSPOTS */
 
 .hotspot {
   position: absolute;
@@ -58,8 +62,6 @@ body {
   outline: 3px solid #fff4d8;
   box-shadow: 0 0 0 5px #8b4b2f;
 }
-
-/* Five destinations */
 
 .dear-me {
   left: 19.5%;
@@ -96,8 +98,6 @@ body {
   height: 13%;
 }
 
-/* Main navigation */
-
 .explore {
   left: 43%;
   top: 35.5%;
@@ -126,7 +126,9 @@ body {
   height: 7%;
 }
 
-/* CHAPTER SCENES */
+/* =================================
+   CHAPTER EXPERIENCE
+================================= */
 
 .chapter {
   position: fixed;
@@ -136,87 +138,307 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
 
+  color: #49392c;
+
   background:
-    linear-gradient(180deg, #453a2b22, #35271966),
+    linear-gradient(
+      180deg,
+      #43382a20,
+      #35271955
+    ),
     linear-gradient(
       135deg,
       #b69a70,
       #e8d5ae 48%,
       #8c7657
     );
-
-  color: #423326;
 }
 
 .chapter.open {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: appear 0.6s ease;
+  display: block;
+  animation: fadeIn .7s ease;
 }
 
-@keyframes appear {
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Return button */
+
+.chapter-close {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 30;
+
+  padding: 11px 17px;
+
+  border: 1px solid #e7d3b0;
+  background: #f7ecd7;
+  color: #65472f;
+
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px #30211630;
+}
+
+/* =================================
+   OLD GHATS LANDSCAPE
+================================= */
+
+.ghats {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  padding: 75px 20px 60px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #d7b88a 0%,
+      #e9cba0 37%,
+      #b18c66 68%,
+      #715b49 100%
+    );
+}
+
+.ghats::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 37%,
+      #fff1c5aa,
+      transparent 45%
+    );
+
+  pointer-events: none;
+}
+
+/* Sunset */
+
+.sun {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background:
+    radial-gradient(
+      circle,
+      #fff5ce,
+      #f5d69c 65%,
+      #e6b87f
+    );
+
+  box-shadow: 0 0 75px #fff1c580;
+}
+
+/* River */
+
+.river {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 260px;
+  height: 240px;
+
+  background:
+    repeating-linear-gradient(
+      175deg,
+      #7f9488 0px,
+      #a9b1a0 3px,
+      #758c83 7px,
+      #b7aa8b 12px
+    );
+
+  opacity: .85;
+  animation: waterMove 8s ease-in-out infinite alternate;
+}
+
+@keyframes waterMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(9px); }
+}
+
+/* River reflections */
+
+.reflection {
+  position: absolute;
+  top: 285px;
+  left: 50%;
+  width: 150px;
+  height: 180px;
+  transform: translateX(-50%);
+
+  background:
+    linear-gradient(
+      180deg,
+      #f5d59b88,
+      transparent
+    );
+
+  filter: blur(13px);
+}
+
+/* Ghat steps */
+
+.steps {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 230px;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #8c7259 0px,
+      #8c7259 27px,
+      #c0a17c 28px,
+      #c0a17c 32px
+    );
+
+  clip-path: polygon(
+    0 18%,
+    100% 18%,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Floating lamps */
+
+.lamp {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+
+  background: #ffe6a2;
+
+  box-shadow:
+    0 0 12px 5px #f7c87588,
+    0 0 25px 8px #f7c87555;
+
+  animation: floatLamp 4s ease-in-out infinite alternate;
+}
+
+.lamp.one {
+  top: 335px;
+  left: 24%;
+}
+
+.lamp.two {
+  top: 390px;
+  left: 69%;
+  animation-delay: 1s;
+}
+
+.lamp.three {
+  top: 355px;
+  left: 84%;
+  animation-delay: 2s;
+}
+
+.lamp.four {
+  top: 430px;
+  left: 37%;
+  animation-delay: .5s;
+}
+
+@keyframes floatLamp {
   from {
-    opacity: 0;
+    transform: translateY(0);
+    opacity: .65;
   }
 
   to {
+    transform: translateY(-13px);
     opacity: 1;
   }
 }
 
-/* Chapter content panel */
+/* =================================
+   CONTENT
+================================= */
 
-.chapter-content {
-  width: min(760px, 90%);
-  margin: 35px auto;
-  padding: clamp(25px, 5vw, 60px);
+.scene-inner {
+  position: relative;
+  z-index: 3;
+
+  width: min(850px, 100%);
+  margin: auto;
 
   text-align: center;
-
-  background: #f7ecd7ed;
-  border: 1px solid #b89b70;
-
-  box-shadow: 0 20px 70px #281b1266;
 }
 
-.chapter-eyebrow {
-  color: #a06d49;
+.eyebrow {
   font: 11px Arial, sans-serif;
   letter-spacing: 4px;
   text-transform: uppercase;
+  color: #76563d;
 }
 
-.chapter h1 {
+.scene-title {
   margin: 18px 0 8px;
-  font-size: clamp(38px, 6vw, 64px);
+
+  color: #63442e;
+  font-size: clamp(44px, 7vw, 76px);
   font-weight: normal;
   font-style: italic;
-  color: #63442e;
 }
 
-.chapter-location {
+.scene-subtitle {
+  font-size: 17px;
   font-style: italic;
-  color: #987753;
-  font-size: 17px;
+  color: #76563d;
 }
 
-.chapter-description {
-  max-width: 520px;
-  margin: 28px auto;
-  line-height: 1.9;
-  font-size: 17px;
-  color: #665442;
-}
-
-.chapter-divider {
-  width: 65px;
+.scene-divider {
+  width: 70px;
   height: 1px;
-  margin: 28px auto;
-  background: #b89b70;
+  margin: 27px auto;
+  background: #a98761;
 }
 
-/* ACTION BUTTONS */
+.intro-card {
+  max-width: 660px;
+  margin: 25px auto;
+
+  padding: clamp(25px, 5vw, 50px);
+
+  background: #f7ecd9ed;
+  border: 1px solid #c1a47b;
+
+  box-shadow: 0 20px 70px #30211644;
+}
+
+.intro-text {
+  max-width: 510px;
+  margin: 22px auto;
+
+  font-size: 17px;
+  line-height: 2;
+  color: #685442;
+}
+
+.small-note {
+  font-size: 14px;
+  font-style: italic;
+  color: #997a57;
+}
+
+/* =================================
+   BUTTONS
+================================= */
 
 .action-button {
   display: inline-block;
@@ -227,11 +449,11 @@ body {
   background: #795a3c;
   color: #fff7e9;
 
-  font: 13px Georgia, serif;
+  font-size: 13px;
   letter-spacing: 1px;
 
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
+  transition: .25s ease;
 }
 
 .action-button:hover {
@@ -245,39 +467,68 @@ body {
 
 .action-button.secondary:hover {
   background: #795a3c;
-  color: #fff7e9;
+  color: white;
 }
 
-/* LETTER */
+/* =================================
+   LETTER
+================================= */
+
+.letter-wrap {
+  max-width: 570px;
+  margin: 30px auto;
+  perspective: 1000px;
+}
 
 .letter {
   display: none;
 
-  max-width: 500px;
-  margin: 30px auto 10px;
-  padding: 30px;
+  padding: clamp(24px, 5vw, 42px);
 
-  background: #fff9eb;
+  background:
+    linear-gradient(
+      135deg,
+      #fff9eb,
+      #f3e5ca
+    );
+
   border: 1px solid #ddc9a5;
 
   text-align: left;
   line-height: 2;
 
-  box-shadow: 0 8px 25px #6b4a2530;
+  box-shadow: 0 12px 35px #60472d30;
 
-  animation: appear 0.5s ease;
+  animation: letterOpen .7s ease;
 }
 
 .letter.open {
   display: block;
 }
 
+@keyframes letterOpen {
+  from {
+    opacity: 0;
+    transform: rotateX(-8deg) translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotateX(0) translateY(0);
+  }
+}
+
 .letter h2 {
   text-align: center;
-  font-size: 25px;
+  font-size: 27px;
   font-style: italic;
   font-weight: normal;
   color: #805b3d;
+}
+
+.letter p {
+  color: #665442;
+  font-size: 15px;
 }
 
 .letter-signature {
@@ -286,100 +537,205 @@ body {
   color: #805b3d;
 }
 
-/* HIDDEN MESSAGE */
+/* =================================
+   LITTLE DISCOVERIES
+================================= */
 
-.hidden-message {
+.discoveries {
+  max-width: 720px;
+  margin: 35px auto;
+}
+
+.discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.discovery {
+  min-height: 135px;
+  padding: 20px 12px;
+
+  border: 1px solid #b99b73;
+  background: #f7ecd9e8;
+
+  color: #75553b;
+  cursor: pointer;
+
+  transition: .3s ease;
+}
+
+.discovery:hover {
+  transform: translateY(-5px);
+  background: #fff6e5;
+}
+
+.discovery-symbol {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 25px;
+}
+
+.discovery-text {
   display: none;
 
-  margin: 22px auto 0;
-  padding: 18px;
-  max-width: 430px;
+  margin-top: 13px;
+  font-size: 13px;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.discovery.revealed .discovery-text {
+  display: block;
+}
+
+.discovery.revealed {
+  background: #fff8e9;
+}
+
+/* =================================
+   LEAVE A LITTLE THOUGHT
+================================= */
+
+.thought-card {
+  max-width: 620px;
+  margin: 35px auto;
+
+  padding: 30px;
+
+  background: #f7ecd9ed;
+  border: 1px solid #c1a47b;
+}
+
+.thought-card textarea {
+  display: block;
+  width: 100%;
+  min-height: 115px;
+
+  margin: 20px 0;
+  padding: 15px;
+
+  resize: vertical;
+
+  border: 1px solid #c8ad87;
+  outline: none;
+
+  background: #fffaf0;
+  color: #594632;
+
+  line-height: 1.7;
+}
+
+.thought-card textarea:focus {
+  border-color: #795a3c;
+}
+
+.thought-result {
+  display: none;
+
+  margin-top: 20px;
+  padding: 20px;
 
   background: #ead9b9;
   color: #65472f;
 
   font-style: italic;
   line-height: 1.8;
-
-  animation: appear 0.5s ease;
+  overflow-wrap: anywhere;
 }
 
-.hidden-message.open {
+.thought-result.open {
   display: block;
 }
 
-/* RETURN BUTTON */
+/* =================================
+   OTHER DESTINATIONS
+================================= */
 
-.chapter-close {
-  position: fixed;
-  top: 20px;
-  right: 22px;
-
-  border: 1px solid #f4e7ce;
-  padding: 11px 18px;
-
-  background: #f7ecd7;
-  color: #65472f;
-
-  font: 13px Georgia, serif;
-  cursor: pointer;
-
-  z-index: 21;
+.other-chapter {
+  background:
+    linear-gradient(135deg, #b69a70, #e8d5ae 48%, #8c7657);
 }
 
-.chapter-close:hover {
-  background: #fff9eb;
+.other-content {
+  width: min(760px, 90%);
+  margin: 100px auto 40px;
+  padding: clamp(25px, 5vw, 60px);
+
+  text-align: center;
+  background: #f7ecd7ed;
+  border: 1px solid #b89b70;
+
+  box-shadow: 0 20px 70px #281b1266;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* =================================
+   MOBILE
+================================= */
 
-@media (max-width: 600px) {
+@media(max-width: 600px) {
 
-  .universe {
-    width: 100%;
-    aspect-ratio: auto;
-    background: #e8d5ae;
+  .ghats {
+    padding: 85px 14px 45px;
   }
 
-  .town-art {
-    width: 100%;
-    height: auto;
+  .sun {
+    width: 120px;
+    height: 120px;
+    top: 75px;
   }
 
-  .chapter {
-    align-items: flex-start;
+  .river {
+    top: 245px;
+    height: 210px;
   }
 
-  .chapter-content {
-    width: 92%;
-    margin: 65px auto 30px;
-    padding: 28px 20px;
+  .reflection {
+    top: 265px;
   }
 
-  .chapter-description {
+  .steps {
+    height: 180px;
+  }
+
+  .intro-card {
+    padding: 26px 20px;
+  }
+
+  .intro-text {
     font-size: 15px;
   }
 
-  .letter {
-    padding: 20px;
-    font-size: 14px;
+  .discovery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .discovery {
+    min-height: auto;
+    padding: 17px;
+  }
+
+  .thought-card {
+    padding: 22px 17px;
   }
 
   .chapter-close {
     top: 12px;
     right: 12px;
-    padding: 10px 14px;
+    padding: 10px 13px;
+  }
+
+  .other-content {
+    margin-top: 75px;
   }
 }
 
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
 }
@@ -389,7 +745,9 @@ body {
 
 <body>
 
-<!-- MAIN RIAWRITES TOWN -->
+<!-- =================================
+     ORIGINAL TOWN
+================================= -->
 
 <main class="universe" aria-label="RiaWrites Universe">
 
@@ -399,8 +757,6 @@ body {
     alt="The RiaWrites heritage town at sunset"
   >
 
-  <!-- FIVE DESTINATIONS -->
-
   <button
     class="hotspot dear-me"
     onclick="openDearMe()"
@@ -409,29 +765,27 @@ body {
 
   <button
     class="hotspot work"
-    onclick="openOther('Work in Progress', 'Hill Road')"
-    aria-label="Work in Progress — Hill Road"
+    onclick="openOther('Work in Progress','Hill Road')"
+    aria-label="Work in Progress"
   ></button>
 
   <button
     class="hotspot little-things"
-    onclick="openOther('Little Things', 'Old Courtyard')"
-    aria-label="Little Things — Old Courtyard"
+    onclick="openOther('Little Things','Old Courtyard')"
+    aria-label="Little Things"
   ></button>
 
   <button
     class="hotspot figuring"
-    onclick="openOther('Figuring It Out', 'Observatory')"
-    aria-label="Figuring It Out — Observatory"
+    onclick="openOther('Figuring It Out','Observatory')"
+    aria-label="Figuring It Out"
   ></button>
 
   <button
     class="hotspot life-lately"
-    onclick="openOther('Life Lately', 'Old Bazaar')"
-    aria-label="Life Lately — Old Bazaar"
+    onclick="openOther('Life Lately','Old Bazaar')"
+    aria-label="Life Lately"
   ></button>
-
-  <!-- MAIN NAVIGATION -->
 
   <button
     class="hotspot explore"
@@ -460,13 +814,14 @@ body {
 </main>
 
 
-<!-- DEAR ME: THE OLD GHATS -->
+<!-- =================================
+     DEAR ME — THE OLD GHATS
+================================= -->
 
 <section
   class="chapter"
   id="dearMe"
   aria-hidden="true"
-  aria-label="Dear Me chapter"
 >
 
   <button
@@ -476,82 +831,299 @@ body {
     ← Return to Town
   </button>
 
-  <div class="chapter-content">
+  <div class="ghats">
 
-    <div class="chapter-eyebrow">
-      A letter to yourself
-    </div>
+    <!-- Sunset and river atmosphere -->
 
-    <h1>Dear Me</h1>
+    <div class="sun"></div>
+    <div class="river"></div>
+    <div class="reflection"></div>
+    <div class="steps"></div>
 
-    <div class="chapter-location">
-      The Old Ghats
-    </div>
+    <div class="lamp one"></div>
+    <div class="lamp two"></div>
+    <div class="lamp three"></div>
+    <div class="lamp four"></div>
 
-    <div class="chapter-divider"></div>
 
-    <p class="chapter-description">
-      Somewhere beside the river, where the world slows down
-      and the water carries away the noise, there is a little
-      corner just for you.
+    <!-- INTRODUCTION -->
 
-      A place to pause, reflect, remember and be kind to
-      the person you are becoming.
-    </p>
+    <div class="scene-inner">
 
-    <button
-      class="action-button"
-      id="openLetter"
-      onclick="toggleLetter()"
-    >
-      Open My Letter
-    </button>
+      <div class="intro-card">
 
-    <!-- PERSONAL LETTER -->
+        <div class="eyebrow">
+          Welcome to a little corner of RiaWrites
+        </div>
 
-    <div class="letter" id="letter">
+        <h1 class="scene-title">
+          Dear Me
+        </h1>
 
-      <h2>Dear Me,</h2>
+        <div class="scene-subtitle">
+          The Old Ghats
+        </div>
 
-      <p>
-        I hope you remember to be gentle with yourself.
+        <div class="scene-divider"></div>
 
-        Not every day needs to be extraordinary.
-        Not every question needs an immediate answer.
-        And not every step needs to be perfect.
+        <p class="intro-text">
+          Come, sit by the river for a little while.
 
-        Look how far you've come. Give yourself the same
-        patience and kindness that you so freely give
-        to everyone else.
+          There's no hurry here. No deadlines, no
+          expectations, and definitely no need to
+          have everything figured out.
 
-        Keep dreaming. Keep becoming. And don't forget
-        to enjoy the little moments along the way.
-      </p>
+          Just a quiet evening, a little imagination,
+          and a conversation with the person who
+          knows you best — you.
+        </p>
 
-      <p class="letter-signature">
-        With love,<br>
-        Yourself ♡
-      </p>
-
-      <div style="text-align:center;">
+        <p class="small-note">
+          P.S. You're allowed to bring snacks.
+        </p>
 
         <button
-          class="action-button secondary"
-          onclick="revealMessage()"
+          class="action-button"
+          onclick="showLetterSection()"
         >
-          A little something for you
+          Let's Begin ♡
         </button>
 
       </div>
 
-      <!-- SECRET MESSAGE -->
 
-      <div
-        class="hidden-message"
-        id="hiddenMessage"
-      >
-        You are allowed to be a work in progress
-        and still be proud of yourself.
+      <!-- LETTER SECTION -->
+
+      <div class="intro-card" id="letterSection">
+
+        <div class="eyebrow">
+          A note from Ria, for you
+        </div>
+
+        <h1 class="scene-title" style="font-size:44px;">
+          A Little Letter
+        </h1>
+
+        <div class="scene-divider"></div>
+
+        <p class="intro-text">
+          I started writing this because sometimes
+          we all need a reminder that we're doing
+          better than we think.
+
+          So here's a little letter. From my heart,
+          to yours — and perhaps, to the version
+          of me who needs it too.
+        </p>
+
+        <button
+          class="action-button"
+          id="letterToggle"
+          onclick="toggleLetter()"
+        >
+          Open My Letter
+        </button>
+
+        <div class="letter-wrap">
+
+          <div class="letter" id="personalLetter">
+
+            <h2>Dear Me,</h2>
+
+            <p>
+              I hope you're making room for yourself
+              in the middle of all the things you're
+              trying to become.
+
+              I hope you're celebrating the tiny wins,
+              laughing at the silly moments, and
+              remembering that life isn't a checklist
+              waiting to be completed.
+            </p>
+
+            <p>
+              Some days will be beautiful.
+              Some will be confusing.
+              Some will involve staring at the ceiling
+              and wondering what on earth you're doing.
+
+              And honestly? That's okay.
+            </p>
+
+            <p>
+              You don't need to have a five-year plan
+              for every little thing. Sometimes it's
+              enough to take a deep breath, make
+              yourself a cup of something warm,
+              and try again tomorrow.
+            </p>
+
+            <p>
+              Be a little kinder to yourself.
+              Take more pictures.
+              Say yes to unexpected adventures.
+              And please, stop comparing your
+              behind-the-scenes to someone else's
+              highlight reel.
+            </p>
+
+            <p>
+              You're growing, even when it doesn't
+              look like it. You're becoming, even
+              when you feel a little lost.
+
+              And that's a pretty wonderful thing.
+            </p>
+
+            <p class="letter-signature">
+              With love,<br>
+              Ria ♡
+            </p>
+
+            <p class="small-note">
+              And from one work-in-progress to another,
+              you've got this.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- LITTLE DISCOVERIES -->
+
+      <div class="intro-card">
+
+        <div class="eyebrow">
+          A few things worth remembering
+        </div>
+
+        <h1 class="scene-title" style="font-size:42px;">
+          Little Discoveries
+        </h1>
+
+        <p class="intro-text">
+          There are three little notes hidden here.
+          Pick whichever catches your eye.
+        </p>
+
+        <div class="discoveries">
+
+          <div class="discovery-grid">
+
+            <button
+              class="discovery"
+              onclick="revealNote(this)"
+            >
+              <span class="discovery-symbol">✉</span>
+              A little reminder
+
+              <span class="discovery-text">
+                You don't have to earn your rest.
+                You deserve it simply because
+                you're human.
+              </span>
+            </button>
+
+            <button
+              class="discovery"
+              onclick="revealNote(this)"
+            >
+              <span class="discovery-symbol">♡</span>
+              A little kindness
+
+              <span class="discovery-text">
+                Talk to yourself like you would
+                talk to someone you love.
+                You deserve that kindness too.
+              </span>
+            </button>
+
+            <button
+              class="discovery"
+              onclick="revealNote(this)"
+            >
+              <span class="discovery-symbol">✧</span>
+              A little magic
+
+              <span class="discovery-text">
+                Ordinary days become beautiful
+                when you start noticing the
+                little things.
+              </span>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- LEAVE A THOUGHT -->
+
+      <div class="intro-card">
+
+        <div class="eyebrow">
+          Before you leave
+        </div>
+
+        <h1 class="scene-title" style="font-size:42px;">
+          Leave a Little Thought
+        </h1>
+
+        <p class="intro-text">
+          If you could tell your future self
+          one thing today, what would it be?
+
+          Write it down. You might need
+          these words someday.
+        </p>
+
+        <div class="thought-card">
+
+          <textarea
+            id="visitorThought"
+            maxlength="500"
+            placeholder="Dear future me..."
+            aria-label="Write a note to your future self"
+          ></textarea>
+
+          <button
+            class="action-button"
+            onclick="showThought()"
+          >
+            Keep This Thought ♡
+          </button>
+
+          <div
+            class="thought-result"
+            id="thoughtResult"
+          ></div>
+
+          <p class="small-note">
+            Your note is only displayed during this visit.
+            It is not uploaded or permanently saved.
+          </p>
+
+        </div>
+
+        <div class="scene-divider"></div>
+
+        <p class="scene-subtitle">
+          The river will keep flowing.
+          And so will you.
+        </p>
+
+        <button
+          class="action-button secondary"
+          onclick="closeChapter()"
+        >
+          Back to Our Little Town
+        </button>
+
       </div>
 
     </div>
@@ -561,13 +1133,14 @@ body {
 </section>
 
 
-<!-- OTHER DESTINATIONS -->
+<!-- =================================
+     OTHER DESTINATIONS
+================================= -->
 
 <section
-  class="chapter"
+  class="chapter other-chapter"
   id="otherChapter"
   aria-hidden="true"
-  aria-label="Another RiaWrites destination"
 >
 
   <button
@@ -577,23 +1150,26 @@ body {
     ← Return to Town
   </button>
 
-  <div class="chapter-content">
+  <div class="other-content">
 
-    <div class="chapter-eyebrow">
+    <div class="eyebrow">
       Explore another corner
     </div>
 
-    <h1 id="otherTitle"></h1>
+    <h1
+      class="scene-title"
+      id="otherTitle"
+    ></h1>
 
     <div
-      class="chapter-location"
+      class="scene-subtitle"
       id="otherLocation"
     ></div>
 
-    <div class="chapter-divider"></div>
+    <div class="scene-divider"></div>
 
     <p
-      class="chapter-description"
+      class="intro-text"
       id="otherDescription"
     ></p>
 
@@ -602,9 +1178,13 @@ body {
 </section>
 
 
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
 <script>
 
-/* CHAPTER ELEMENTS */
+/* ELEMENT REFERENCES */
 
 const dearMe = document.getElementById("dearMe");
 const otherChapter = document.getElementById("otherChapter");
@@ -624,6 +1204,98 @@ function openDearMe() {
 }
 
 
+/* SHOW LETTER SECTION */
+
+function showLetterSection() {
+
+  const section = document.getElementById("letterSection");
+
+  section.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+}
+
+
+/* OPEN AND CLOSE LETTER */
+
+function toggleLetter() {
+
+  const letter = document.getElementById("personalLetter");
+  const button = document.getElementById("letterToggle");
+
+  const isOpen = letter.classList.toggle("open");
+
+  button.textContent = isOpen
+    ? "Close My Letter"
+    : "Open My Letter";
+
+  if (isOpen) {
+
+    setTimeout(function() {
+
+      letter.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+
+    }, 100);
+
+  }
+
+}
+
+
+/* REVEAL DISCOVERY NOTES */
+
+function revealNote(button) {
+
+  const alreadyRevealed =
+    button.classList.contains("revealed");
+
+  if (alreadyRevealed) return;
+
+  button.classList.add("revealed");
+
+  button.setAttribute("aria-expanded", "true");
+
+}
+
+
+/* DISPLAY VISITOR THOUGHT */
+
+function showThought() {
+
+  const input = document.getElementById("visitorThought");
+  const result = document.getElementById("thoughtResult");
+
+  const thought = input.value.trim();
+
+  if (!thought) {
+
+    input.focus();
+    return;
+
+  }
+
+  const heading = document.createElement("p");
+  heading.textContent = "A little note to remember:";
+
+  const message = document.createElement("p");
+  message.textContent = thought;
+
+  result.replaceChildren(heading, message);
+  result.classList.add("open");
+
+  result.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+
+}
+
+
 /* OPEN OTHER DESTINATIONS */
 
 function openOther(title, location) {
@@ -635,9 +1307,10 @@ function openOther(title, location) {
   document.getElementById("otherLocation").textContent = location;
 
   document.getElementById("otherDescription").textContent =
-    "This corner of the RiaWrites Universe is waiting to be explored. Its stories and experiences are coming soon.";
+    "This little corner of the RiaWrites Universe is waiting for its story. There are more adventures, memories and discoveries to come.";
 
   otherChapter.classList.add("open");
+
   otherChapter.setAttribute("aria-hidden", "false");
 
   document.body.style.overflow = "hidden";
@@ -645,7 +1318,7 @@ function openOther(title, location) {
 }
 
 
-/* CLOSE ALL CHAPTERS */
+/* CLOSE CHAPTERS */
 
 function closeChapter() {
 
@@ -656,33 +1329,6 @@ function closeChapter() {
   otherChapter.setAttribute("aria-hidden", "true");
 
   document.body.style.overflow = "";
-
-}
-
-
-/* OPEN AND CLOSE THE LETTER */
-
-function toggleLetter() {
-
-  const letter = document.getElementById("letter");
-  const button = document.getElementById("openLetter");
-
-  const isOpen = letter.classList.toggle("open");
-
-  button.textContent = isOpen
-    ? "Close My Letter"
-    : "Open My Letter";
-
-}
-
-
-/* REVEAL THE SECRET MESSAGE */
-
-function revealMessage() {
-
-  document
-    .getElementById("hiddenMessage")
-    .classList.add("open");
 
 }
 
@@ -702,7 +1348,7 @@ function openMap() {
 
   openOther(
     "Town Map",
-    "Five destinations"
+    "Five little destinations"
   );
 
 }
@@ -720,7 +1366,7 @@ function openJournal() {
 }
 
 
-/* ESCAPE KEY CLOSES THE CHAPTER */
+/* ESCAPE KEY */
 
 document.addEventListener("keydown", function(event) {
 
